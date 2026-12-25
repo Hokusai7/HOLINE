@@ -303,8 +303,8 @@ function hintPaint(){
  const line=document.querySelector('#hintGuide');
  if(line){
   const has=hintOn&&hintMatrix!==null&&hintStart!==null;
-  const firstFive=has?hintMatrix.slice(10000+hintStart*14,10000+hintStart*14+5):[];
-  line.setAttribute('points',Array.from(firstFive,guidePoint).map(p=>p.join(',')).join(' '))
+  const firstSeven=has?hintMatrix.slice(10000+hintStart*14,10000+hintStart*14+7):[];
+  line.setAttribute('points',Array.from(firstSeven,guidePoint).map(p=>p.join(',')).join(' '))
  }
 }
 function releaseHintClock(){
@@ -355,7 +355,7 @@ function resultPostURL(){const t=`ホーライン｜120秒の結果${hintUsed?"�
 和了回数：${wins}回
 得点：${score.toLocaleString('ja-JP')}点
 #ホーライン #麻雀`;return 'https://twitter.com/intent/tweet?text='+encodeURIComponent(t)}
-function overlay(title,button,fn){let e=document.createElement('div');e.id='overlay';e.innerHTML=`<div style="font-size:30px">${title}</div>${button==='スタート'||button==='リトライ'?bestHTML():''}<button>${button}</button>${button==='スタート'?'<a href="https://mj-king.net/sozai/" target="_blank" rel="noopener">牌素材：麻雀王国</a><a href="https://opentracks.com/bgm/detail/1488" target="_blank" rel="noopener">BGM：タイムベンド / かずち（OpenTracks）</a>':button==='リトライ'?'<a class="share" href="'+resultPostURL()+'" target="_blank" rel="noopener noreferrer">𝕏 に結果をポスト</a>':''}`;B.append(e);e.querySelector('button').onclick=()=>{e.remove();fn()}}let manualRemaining=null;
+function overlay(title,button,fn){let e=document.createElement('div');e.id='overlay';e.innerHTML=`<div style="font-size:30px">${title}</div>${button==='スタート'||button==='リトライ'?bestHTML():''}<button>${button}</button>${button==='スタート'?'<a href="https://mj-king.net/sozai/" target="_blank" rel="noopener">牌素材：麻雀王国</a><a href="https://opentracks.com/bgm/detail/1488" target="_blank" rel="noopener">BGM：タイムベンド / かずち（OpenTracks）</a><span style="font-size:10px;color:#a8c2b6;font-weight:normal;margin-top:-12px">Ver. 28</span>':button==='リトライ'?'<a class="share" href="'+resultPostURL()+'" target="_blank" rel="noopener noreferrer">𝕏 に結果をポスト</a>':''}`;B.append(e);e.querySelector('button').onclick=()=>{e.remove();fn()}}let manualRemaining=null;
 function closeManual(){
  const panel=document.querySelector('#manual');if(!panel)return;
  panel.remove();
@@ -380,7 +380,7 @@ function openManual(){
  panel.innerHTML='<div class="manual-body"><h2>ルール</h2>'
  +'<div class="manual-block"><span class="manual-label">上下左右に14枚 → 和了（ツモ）</span>'+manualGrid(hand,7,{},route)+'</div>'
  +'<div class="manual-block"><span class="manual-label">同じ牌は4枚まで</span>'+manualGrid([31,31,31,31,31],5,five)+'</div>'
- +'<div class="manual-block"><span class="manual-label">ヒント：始点をクリック</span><div class="manual-row"><div class="hint-example">'+manualGrid(demo,4,startDim,null,true)+'<span class="manual-note">明るい牌＝始点候補</span></div><span class="manual-arrow">→</span><div class="hint-example">'+manualGrid(demo,4,goals,[6,5,4,8,9],true)+'<span class="manual-note">最高点の終点＋最初の5枚</span></div></div></div>'
+ +'<div class="manual-block"><span class="manual-label">ヒント：始点をクリック</span><div class="manual-row"><div class="hint-example">'+manualGrid(demo,4,startDim,null,true)+'<span class="manual-note">明るい牌＝始点候補</span></div><span class="manual-arrow">→</span><div class="hint-example">'+manualGrid(demo,4,goals,[6,5,4,8,9,10,11],true)+'<span class="manual-note">最高点の終点＋最初の7枚</span></div></div></div>'
  +'<div class="manual-summary"><b>120秒</b>で高得点　｜　和了・引き直し → 盤面更新</div><div class="manual-actions"><button id="manualClose">閉じる</button><button id="manualTutorial">チュートリアル</button></div></div>';
  B.append(panel);panel.querySelector('#manualClose').onclick=closeManual;panel.querySelector('#manualTutorial').onclick=()=>startTutorial(true)
 }
