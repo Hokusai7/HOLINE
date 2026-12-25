@@ -181,7 +181,7 @@ let soundOn=true;
 try{soundOn=localStorage.getItem('holine_sound')!=='off'}catch(e){}
 const bgm=document.querySelector('#holine_bgm');
 function loadVolume(key,fallback){try{const v=localStorage.getItem(key);if(v!==null&&Number.isFinite(Number(v)))return Math.max(0,Math.min(1,Number(v)))}catch(e){}return fallback}
-let bgmVolume=loadVolume('holine_bgm_volume',.13),seVolume=loadVolume('holine_se_volume',1);
+let bgmVolume=loadVolume('holine_bgm_volume',.10),seVolume=loadVolume('holine_se_volume',.40);
 if(!soundOn){bgmVolume=0;seVolume=0;soundOn=true;try{localStorage.setItem('holine_sound','on');localStorage.setItem('holine_bgm_volume','0');localStorage.setItem('holine_se_volume','0')}catch(e){}}
 bgm.volume=bgmVolume;
 const sePool=[];
@@ -355,7 +355,7 @@ function resultPostURL(){const t=`ホーライン｜120秒の結果${hintUsed?"�
 和了回数：${wins}回
 得点：${score.toLocaleString('ja-JP')}点
 #ホーライン #麻雀`;return 'https://twitter.com/intent/tweet?text='+encodeURIComponent(t)}
-function overlay(title,button,fn){let e=document.createElement('div');e.id='overlay';e.innerHTML=`<div style="font-size:30px">${title}</div>${button==='スタート'||button==='リトライ'?bestHTML():''}<button>${button}</button>${button==='スタート'?'<a href="https://mj-king.net/sozai/" target="_blank" rel="noopener">牌素材：麻雀王国</a><a href="https://opentracks.com/bgm/detail/1488" target="_blank" rel="noopener">BGM：タイムベンド / かずち（OpenTracks）</a><span style="font-size:10px;color:#a8c2b6;font-weight:normal;margin-top:-12px">Ver. 28</span>':button==='リトライ'?'<a class="share" href="'+resultPostURL()+'" target="_blank" rel="noopener noreferrer">𝕏 に結果をポスト</a>':''}`;B.append(e);e.querySelector('button').onclick=()=>{e.remove();fn()}}let manualRemaining=null;
+function overlay(title,button,fn){let e=document.createElement('div');e.id='overlay';e.innerHTML=`<div style="font-size:30px">${title}</div>${button==='スタート'||button==='リトライ'?bestHTML():''}<button>${button}</button>${button==='スタート'?'<a href="https://mj-king.net/sozai/" target="_blank" rel="noopener">牌素材：麻雀王国</a><a href="https://opentracks.com/bgm/detail/1488" target="_blank" rel="noopener">BGM：タイムベンド / かずち（OpenTracks）</a><span style="font-size:10px;color:#a8c2b6;font-weight:normal;margin-top:-12px">Ver. 29</span>':button==='リトライ'?'<a class="share" href="'+resultPostURL()+'" target="_blank" rel="noopener noreferrer">𝕏 に結果をポスト</a>':''}`;B.append(e);e.querySelector('button').onclick=()=>{e.remove();fn()}}let manualRemaining=null;
 function closeManual(){
  const panel=document.querySelector('#manual');if(!panel)return;
  panel.remove();
