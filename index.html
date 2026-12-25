@@ -354,8 +354,9 @@ function bestHTML(){return '<div class="best">通常 MAX和了：'+best.wins+'�
 function resultPostURL(){const t=`ホーライン｜120秒の結果${hintUsed?"（ヒントあり）":""}
 和了回数：${wins}回
 得点：${score.toLocaleString('ja-JP')}点
-#ホーライン #麻雀`;return 'https://twitter.com/intent/tweet?text='+encodeURIComponent(t)}
-function overlay(title,button,fn){let e=document.createElement('div');e.id='overlay';e.innerHTML=`<div style="font-size:30px">${title}</div>${button==='スタート'||button==='リトライ'?bestHTML():''}<button>${button}</button>${button==='スタート'?'<a href="https://mj-king.net/sozai/" target="_blank" rel="noopener">牌素材：麻雀王国</a><a href="https://opentracks.com/bgm/detail/1488" target="_blank" rel="noopener">BGM：タイムベンド / かずち（OpenTracks）</a><span style="font-size:10px;color:#a8c2b6;font-weight:normal;margin-top:-12px">Ver. 29</span>':button==='リトライ'?'<a class="share" href="'+resultPostURL()+'" target="_blank" rel="noopener noreferrer">𝕏 に結果をポスト</a>':''}`;B.append(e);e.querySelector('button').onclick=()=>{e.remove();fn()}}let manualRemaining=null;
+#ホーライン #麻雀
+https://hokusai7.github.io/HOLINE/`;return 'https://twitter.com/intent/tweet?text='+encodeURIComponent(t)}
+function overlay(title,button,fn){let e=document.createElement('div');e.id='overlay';e.innerHTML=`<div style="font-size:30px">${title}</div>${button==='スタート'||button==='リトライ'?bestHTML():''}<button>${button}</button>${button==='スタート'?'<a href="https://mj-king.net/sozai/" target="_blank" rel="noopener">牌素材：麻雀王国</a><a href="https://opentracks.com/bgm/detail/1488" target="_blank" rel="noopener">BGM：タイムベンド / かずち（OpenTracks）</a><span style="font-size:10px;color:#a8c2b6;font-weight:normal;margin-top:-12px">Ver. 30</span>':button==='リトライ'?'<a class="share" href="'+resultPostURL()+'" target="_blank" rel="noopener noreferrer">𝕏 に結果をポスト</a>':''}`;B.append(e);e.querySelector('button').onclick=()=>{e.remove();fn()}}let manualRemaining=null;
 function closeManual(){
  const panel=document.querySelector('#manual');if(!panel)return;
  panel.remove();
