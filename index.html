@@ -88,7 +88,7 @@ for(let suit=0;suit<3;suit++)for(let n=0;n<7;n++){
 for(let v=0;v<34;v++)MELD_OPTIONS.push([v,v,v]);
 const PAIR_OPTIONS=Array.from({length:34},(_,v)=>[v,v]);
 function generate(forceStraight=false){
- const useStraight=forceStraight||Math.random()<.70;
+ const useStraight=forceStraight||Math.random()<.65;
  // Random orthogonal self-avoiding paths; two separate shared melds.
  for(;;){
   let grid=Array(100).fill(-1),routes=[],routeGroups=[];
@@ -154,12 +154,25 @@ function generate(forceStraight=false){
   }
   let first=null;
   if(useStraight){
-   // A flowing ten-tile straight line, on a random row or column.
+   // Keep the full ten-tile straight, then choose a varied four-tile tail.
    const vertical=!!rnd(2),lane=rnd(10),forward=!!rnd(2);
-   const sideChoices=[lane-1,lane+1].filter(v=>v>=0&&v<10),side=sideChoices[rnd(sideChoices.length)];
    const pos=(line,along)=>vertical?along*10+line:line*10+along;
    first=Array.from({length:10},(_,j)=>pos(lane,forward?j:9-j));
-   for(let j=0;j<4;j++)first.push(pos(side,forward?9-j:j))
+   const dir=first[9]-first[8],groups=new Map(),seen=new Set(first),tail=[];
+   // Enumerate every legal four-step continuation, grouping mirrored shapes
+   // together so a simple foldback is no more likely than a zigzag or long L.
+   function growTail(last,side=0,key=''){
+    if(tail.length===4){if(!groups.has(key))groups.set(key,[]);groups.get(key).push(tail.slice());return}
+    for(const next of neighbors(last)){
+     if(seen.has(next))continue;
+     const d=next-last,perp=side||d;
+     const step=d===dir?'F':d===-dir?'B':d===perp?'P':'Q';
+     seen.add(next);tail.push(next);growTail(next,perp,key+step);tail.pop();seen.delete(next)
+    }
+   }
+   growTail(first.at(-1));
+   const shapes=[...groups.values()],options=shapes[rnd(shapes.length)];
+   first.push(...options[rnd(options.length)])
   }else{
    for(let t=0;t<180&&!first;t++)first=grow([rnd(100)],0,13)
   }
@@ -394,7 +407,7 @@ function resultPostURL(){const t=`ホーライン｜120秒の結果${hintUsed?"�
 得点：${score.toLocaleString('ja-JP')}点
 #ホーライン #麻雀
 https://hokusai7.github.io/HOLINE/`;return 'https://twitter.com/intent/tweet?text='+encodeURIComponent(t)}
-function overlay(title,button,fn){let e=document.createElement('div');e.id='overlay';e.innerHTML=`<div style="font-size:30px">${title}</div>${button==='スタート'||button==='リトライ'?bestHTML():''}<button>${button}</button>${button==='スタート'?'<a href="https://mj-king.net/sozai/" target="_blank" rel="noopener">牌素材：麻雀王国</a><a href="https://opentracks.com/bgm/detail/1488" target="_blank" rel="noopener">BGM：タイムベンド / かずち（OpenTracks）</a><span style="font-size:10px;color:#a8c2b6;font-weight:normal;margin-top:-12px">Ver. 42</span>':button==='リトライ'?'<a class="share" href="'+resultPostURL()+'" target="_blank" rel="noopener noreferrer">𝕏 に結果をポスト</a>':''}`;B.append(e);e.querySelector('button').onclick=()=>{e.remove();fn()};if(button==='スタート'){const btn=document.createElement('button');btn.id='onlineOpen';btn.textContent='オンライン対戦';e.querySelector('button').after(btn);btn.onclick=()=>{e.remove();onlineLobby()};const cpu=document.createElement('button');cpu.id='cpuOpen';cpu.textContent='CPU対戦';btn.before(cpu);cpu.onclick=()=>{e.remove();cpuLobby()}}}let manualRemaining=null;
+function overlay(title,button,fn){let e=document.createElement('div');e.id='overlay';e.innerHTML=`<div style="font-size:30px">${title}</div>${button==='スタート'||button==='リトライ'?bestHTML():''}<button>${button}</button>${button==='スタート'?'<a href="https://mj-king.net/sozai/" target="_blank" rel="noopener">牌素材：麻雀王国</a><a href="https://opentracks.com/bgm/detail/1488" target="_blank" rel="noopener">BGM：タイムベンド / かずち（OpenTracks）</a><span style="font-size:10px;color:#a8c2b6;font-weight:normal;margin-top:-12px">Ver. 43</span>':button==='リトライ'?'<a class="share" href="'+resultPostURL()+'" target="_blank" rel="noopener noreferrer">𝕏 に結果をポスト</a>':''}`;B.append(e);e.querySelector('button').onclick=()=>{e.remove();fn()};if(button==='スタート'){const btn=document.createElement('button');btn.id='onlineOpen';btn.textContent='オンライン対戦';e.querySelector('button').after(btn);btn.onclick=()=>{e.remove();onlineLobby()};const cpu=document.createElement('button');cpu.id='cpuOpen';cpu.textContent='CPU対戦';btn.before(cpu);cpu.onclick=()=>{e.remove();cpuLobby()}}}let manualRemaining=null;
 function closeManual(){
  const panel=document.querySelector('#manual');if(!panel)return;
  panel.remove();
